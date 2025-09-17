@@ -1,0 +1,59 @@
+
+<!-- <a routerLink="/shipment">Back</a> -->
+<p-card class="shipment-card">
+    <ng-template pTemplate="header">
+      <div class="header-content">
+        <h2>Shipment: {{ shipment.references?.[0]?.reference || shipment.id }}</h2>
+        <p-tag [value]="shipment.status" [severity]="shipment.status === 'arrived' ? 'success' : 'info'"></p-tag>
+      </div>
+    </ng-template>
+  
+    <div class="p-grid">
+      <div class="p-col-12 p-md-6">
+        <h3>From</h3>
+        <p><strong>Party:</strong> {{ shipment.shipFromPartyName }}</p>
+        <p><strong>Location:</strong> {{ shipment.shipFromLocation.cityName }}, {{ shipment.shipFromLocation.countryName }}</p>
+      </div>
+  
+      <div class="p-col-12 p-md-6">
+        <h3>To</h3>
+        <p><strong>Party:</strong> {{ shipment.shipToPartyName }}</p>
+        <p><strong>Location:</strong> {{ shipment.shipToLocation.cityName }}, {{ shipment.shipToLocation.countryName }}</p>
+      </div>
+  
+      <div class="p-col-12 p-md-6">
+        <h3>Dates</h3>
+        <p><strong>Departure:</strong> {{ shipment.departureDate | date:'short' }}</p>
+        <p><strong>Arrival:</strong> {{ shipment.arrivalDate | date:'short' }}</p>
+      </div>
+  
+      <div class="p-col-12 p-md-6">
+        <h3>Equipment</h3>
+        <p><strong>Type:</strong> {{ shipment.equipment?.type }}</p>
+        <p><strong>Number:</strong> {{ shipment.equipment?.number }}</p>
+        <p><strong>Seal:</strong> {{ shipment.equipment?.sealNumbers?.join(', ') }}</p>
+      </div>
+  
+      <div class="p-col-12">
+        <h3>Emission</h3>
+        <p><strong>CO₂e:</strong> {{ shipment.emission?.value }} {{ shipment.emission?.unit }}</p>
+      </div>
+  
+      <div class="p-col-12">
+        <h3>Last Event</h3>
+        <p>{{ shipment.lastEvent?.text }}</p>
+        <p><strong>At:</strong> {{ shipment.lastEvent?.date | date:'medium' }}</p>
+      </div>
+
+      <div class="p-col-12" *ngIf="shipment?.references?.length >0">
+        <h3>References</h3>
+       
+            @for (item of shipment.references; track  item.reference){
+                <p>{{item.reference}}</p>
+                <p><strong>Role:</strong> {{ item.role }}</p>
+            }
+           
+      </div>
+    </div>
+  </p-card>
+  
